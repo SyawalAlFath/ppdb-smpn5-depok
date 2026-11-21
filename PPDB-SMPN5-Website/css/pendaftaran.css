@@ -1,0 +1,451 @@
+
+:root {
+    --navy: #102b50;
+    --navy-dark: #091d36;
+    --blue: #28619a;
+    --gold: #d8ad55;
+    --white: #ffffff;
+    --background: #f4f6f9;
+    --text: #1b2b40;
+    --muted: #718096;
+    --border: #e1e7ee;
+    --heading: "Manrope", sans-serif;
+    --body: "DM Sans", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--body);
+    color: var(--text);
+    background: var(--background);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.form-container {
+    width: min(850px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.form-header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.45;
+}
+
+.brand strong {
+    color: var(--navy);
+    font-family: var(--heading);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.brand small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.back-link {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* INTRO */
+
+.form-main {
+    padding: 65px 0 45px;
+}
+
+.form-intro {
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.form-intro h1 {
+    margin-top: 10px;
+    color: var(--navy-dark);
+    font-family: var(--heading);
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+}
+
+.form-intro p {
+    max-width: 570px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FORM */
+
+.registration-form {
+    padding: 38px;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.form-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.number {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #edf2f8;
+    color: var(--blue);
+    font-family: var(--heading);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.form-title h2 {
+    color: var(--navy);
+    font-family: var(--heading);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.form-title p {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.form-title p b,
+.form-group label b {
+    color: #c44c4c;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 14px;
+    border: 1px solid #dce3eb;
+    border-radius: 2px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-size: 12px;
+    transition: border-color .2s;
+}
+
+.form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a2adba;
+}
+
+.form-group small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-divider {
+    height: 1px;
+    margin: 32px 0;
+    background: var(--border);
+}
+
+/* PERSETUJUAN DAN TOMBOL */
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 16px;
+    background: var(--background);
+    color: #5f6f82;
+    font-size: 11px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.consent input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--navy);
+    flex-shrink: 0;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.submit-button {
+    min-height: 47px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 22px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-button {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: white;
+}
+
+.submit-button {
+    gap: 15px;
+    border: 0;
+    background: var(--navy);
+    color: white;
+    transition: background .2s;
+}
+
+.submit-button:hover {
+    background: var(--blue);
+}
+
+.submit-button span {
+    color: var(--gold);
+    font-size: 16px;
+}
+
+.submit-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.form-message {
+    display: none;
+    margin-top: 20px;
+    padding: 14px 16px;
+    font-size: 12px;
+}
+
+.form-message.success {
+    display: block;
+    color: #25643b;
+    background: #edf7ef;
+    border: 1px solid #cce6d1;
+}
+
+.form-message.error {
+    display: block;
+    color: #9b3434;
+    background: #fff0f0;
+    border: 1px solid #f0cccc;
+}
+
+.page-note {
+    margin-top: 25px;
+    color: #8995a3;
+    text-align: center;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .header-content {
+        min-height: 72px;
+    }
+
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand strong {
+        font-size: 10px;
+    }
+
+    .brand small {
+        font-size: 8px;
+    }
+
+    .back-link {
+        font-size: 10px;
+    }
+
+    .form-main {
+        padding: 45px 0 30px;
+    }
+
+    .registration-form {
+        padding: 25px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancel-button,
+    .submit-button {
+        width: 100%;
+    }
+}
+
+
+/* === PENYEMPURNAAN UI RESPONSIF PPDB SMPN 5 DEPOK === */
+:root {
+  --navy: #102b50;
+  --navy-dark: #091d36;
+  --blue: #28619a;
+  --gold: #d8ad55;
+  --white: #ffffff;
+  --background: #f4f6f9;
+  --text: #1b2b40;
+  --muted: #718096;
+  --border: #e1e7ee;
+}
+img, video, iframe { max-width: 100%; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(40,97,154,.25);
+  outline-offset: 2px;
+}
+@media (max-width: 768px) {
+  .container { width: min(100% - 32px, 100%); }
+  .section { padding: 58px 0; }
+  .hero { padding: 52px 0 58px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  .hero-content h1 { font-size: clamp(32px, 8vw, 46px); letter-spacing: -1.4px; }
+  .hero-image { height: clamp(230px, 58vw, 340px); }
+  .header-inner { gap: 12px; min-height: 72px; }
+  .navigation { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .navigation > a { font-size: 10px; }
+  .information-cards { grid-template-columns: 1fr; }
+  .footer-inner { gap: 16px; }
+}
+@media (max-width: 600px) {
+  .container { width: calc(100% - 28px); }
+  .header-inner, .header-content { min-height: 66px; }
+  .brand { gap: 8px; }
+  .brand img { width: 36px; height: 36px; }
+  .brand strong { font-size: 9px; }
+  .brand small { font-size: 7px; }
+  .navigation { gap: 8px; }
+  .navigation > a:not(.nav-button) { display: none; }
+  .navigation .nav-button { padding: 10px 12px; font-size: 10px; }
+  .form-container { width: calc(100% - 28px); }
+  .form-main { padding: 34px 0 26px; }
+  .form-intro h1 { font-size: clamp(28px, 8vw, 36px); }
+  .registration-form { padding: 22px 16px; }
+  .form-title { align-items: flex-start; gap: 11px; }
+  .form-title h2 { font-size: 14px; }
+  .form-group input, .form-group select, .form-group textarea { font-size: 16px; }
+  .form-actions { gap: 10px; }
+  .cancel-button, .submit-button { min-height: 48px; font-size: 12px; }
+  .consent { font-size: 10px; padding: 13px; }
+  .form-message { overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .brand small { display: none; }
+  .brand strong { max-width: 155px; line-height: 1.25; }
+  .back-link { font-size: 9px; }
+}

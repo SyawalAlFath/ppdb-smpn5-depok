@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Calon Peserta Didik | SMP Negeri 5 Depok</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --portal-navy: #102b50;
+      --portal-blue: #28619a;
+      --portal-gold: #d8ad55;
+      --portal-bg: #f4f6f9;
+      --portal-text: #1b2b40;
+      --portal-muted: #718096;
+      --portal-line: #e1e7ee;
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--portal-bg); color: var(--portal-text); }
+    .portal-wrap { width: min(760px, calc(100% - 32px)); margin: clamp(28px, 6vw, 64px) auto; padding: 0; }
+    .portal-card {
+      background: #fff; border: 1px solid var(--portal-line); border-radius: 20px;
+      padding: clamp(22px, 4vw, 38px); box-shadow: 0 18px 48px rgba(16,43,80,.09);
+      animation: portal-enter .45s ease both;
+    }
+    .portal-card h1, .portal-card h2 { color: var(--portal-navy); }
+    .portal-card h1 { margin: 9px 0 10px; font-size: clamp(26px, 4vw, 34px); line-height: 1.2; }
+    .portal-card p { color: var(--portal-muted); line-height: 1.75; }
+    .portal-card > p { margin: 0 0 22px; }
+    .portal-form { display: grid; gap: 11px; margin: 20px 0; }
+    .portal-form label { color: #344b67; font-size: 13px; font-weight: 700; }
+    .portal-form input:not([type="checkbox"]) {
+      width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #d5deea;
+      border-radius: 10px; background: #fff; color: var(--portal-text); transition: border-color .2s, box-shadow .2s;
+    }
+    .portal-form input:focus { outline: none; border-color: var(--portal-blue); box-shadow: 0 0 0 4px rgba(40,97,154,.12); }
+    .portal-form button, .portal-action {
+      border: 0; border-radius: 10px; background: var(--portal-navy); color: #fff;
+      padding: 13px 18px; font-weight: 800; cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 5px 14px rgba(16,43,80,.14);
+    }
+    .portal-form button:hover, .portal-action:hover { background: var(--portal-blue); transform: translateY(-2px); box-shadow: 0 9px 20px rgba(40,97,154,.2); }
+    .portal-form button:active, .portal-action:active { transform: translateY(0) scale(.98); }
+    /* Akun dibuat melalui formulir PPDB; elemen lama dipertahankan tersembunyi agar skrip yang ada tetap kompatibel. */
+    .portal-tabs, #studentSignupForm { display: none !important; }
+    .portal-message { padding: 13px 15px; border-radius: 10px; background: #edf3fa; color: var(--portal-navy); margin-top: 14px; line-height: 1.6; border: 1px solid #dce8f4; }
+    .portal-result { margin-top: 22px; padding: clamp(15px, 3vw, 22px); border: 1px solid var(--portal-line); border-radius: 14px; background: #fff; overflow-x: auto; }
+    .portal-result table { width: 100%; border-collapse: collapse; }
+    .portal-result td { padding: 12px 10px; border-bottom: 1px solid #e8edf3; color: var(--portal-text); vertical-align: top; }
+    .portal-result td:first-child { color: var(--portal-muted); font-weight: 700; width: 38%; }
+    .portal-hidden { display: none !important; }
+    .back-link { transition: color .2s ease, transform .2s ease; }
+    .back-link:hover { color: var(--portal-blue); transform: translateX(-3px); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid rgba(40,97,154,.28); outline-offset: 3px; }
+    @keyframes portal-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 560px) { .portal-wrap { width: calc(100% - 24px); margin: 24px auto; } .portal-card { border-radius: 16px; } .portal-form button, .portal-action { width: 100%; min-height: 48px; } .portal-result td { padding: 10px 7px; font-size: 13px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-inner"><a href="index.html" class="brand"><img src="assets/logo-smpn5.png"
+          alt="Logo SMP Negeri 5 Depok"><span><strong>SMP NEGERI 5 DEPOK</strong><small>Portal Penerimaan Peserta Didik
+            Baru</small></span></a><a href="index.html" class="back-link">← Beranda</a></div>
+  </header>
+  <main class="portal-wrap">
+    <section class="portal-card">
+      <span class="section-label">PORTAL CALON PESERTA DIDIK</span>
+      <h1>Cek Status Pendaftaran</h1>
+      <p>Masuk menggunakan email dan kata sandi yang dibuat saat mengisi formulir pendaftaran PPDB. Setelah masuk, kamu dapat melihat status seleksi dan mengajukan daftar ulang jika dinyatakan diterima.</p>
+      <div class="portal-tabs"><button id="showLogin">Masuk</button><button id="showSignup">Buat Akun Siswa</button>
+      </div>
+      <form id="studentLoginForm" class="portal-form"><label>Email terdaftar</label><input id="studentLoginEmail"
+          type="email" autocomplete="email" required><label>Kata sandi</label><input id="studentLoginPassword"
+          type="password" autocomplete="current-password" required><button type="submit">Masuk dan Cek Status</button>
+      </form>
+      <form id="studentSignupForm" class="portal-form portal-hidden"><label>Email yang digunakan saat mendaftar
+          PPDB</label><input id="studentSignupEmail" type="email" autocomplete="email" required><label>Buat kata sandi
+          (minimal 8 karakter)</label><input id="studentSignupPassword" type="password" minlength="8"
+          autocomplete="new-password" required><button type="submit">Buat Akun Siswa</button></form>
+      <div id="portalMessage" aria-live="polite"></div>
+      <section id="studentResult" class="portal-result portal-hidden"></section>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/portal-siswa.js"></script>
+</body>
+
+</html>

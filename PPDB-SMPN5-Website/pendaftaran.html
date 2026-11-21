@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulir pendaftaran calon peserta didik SMP Negeri 5 Depok.">
+    <title>Formulir Pendaftaran | SMP Negeri 5 Depok</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/pendaftaran.css">
+</head>
+
+<body>
+
+    <header class="form-header">
+        <div class="form-container header-content">
+            <a href="index.html" class="brand">
+                <img src="assets/logo-smpn5.png" alt="Logo SMP Negeri 5 Depok">
+                <span>
+                    <strong>SMP NEGERI 5 DEPOK</strong>
+                    <small>Portal Penerimaan Peserta Didik Baru</small>
+                </span>
+            </a>
+
+            <div><a href="portal-siswa.html" class="back-link">Cek Status / Login Siswa</a> &nbsp; <a href="index.html" class="back-link">← Kembali ke Beranda</a></div>
+        </div>
+    </header>
+
+    <main class="form-main">
+        <div class="form-container">
+
+            <div class="form-intro">
+                <span class="section-label">PENDAFTARAN ONLINE</span>
+                <h1>Formulir Pendaftaran</h1>
+                <p>
+                    Silakan lengkapi data diri calon peserta didik
+                    dengan benar dan sesuai dokumen identitas.
+                </p>
+            </div>
+
+            <form id="registrationForm" class="registration-form">
+
+                <div class="form-title">
+                    <span class="number">01</span>
+                    <div>
+                        <h2>Data Calon Peserta Didik</h2>
+                        <p>Kolom bertanda <b>*</b> wajib diisi.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="studentName">Nama Lengkap <b>*</b></label>
+                        <input type="text" id="studentName" name="studentName"
+                            placeholder="Masukkan nama lengkap sesuai dokumen" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nisn">NISN <b>*</b></label>
+                        <input type="text" id="nisn" name="nisn" placeholder="Masukkan 10 digit NISN"
+                            inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+                        <small>NISN terdiri dari 10 digit angka.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Jenis Kelamin <b>*</b></label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Pilih jenis kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthPlace">Tempat Lahir <b>*</b></label>
+                        <input type="text" id="birthPlace" name="birthPlace" placeholder="Masukkan tempat lahir"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthDate">Tanggal Lahir <b>*</b></label>
+                        <input type="date" id="birthDate" name="birthDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="originSchool">Asal Sekolah <b>*</b></label>
+                        <input type="text" id="originSchool" name="originSchool"
+                            placeholder="Masukkan nama sekolah asal" required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="email">Email Aktif <b>*</b></label>
+                        <input type="email" id="email" name="email" placeholder="nama@gmail.com" autocomplete="email"
+                            required>
+                        <small>Gunakan alamat email dengan format yang valid.</small>
+                    </div>
+
+
+
+                    <div class="form-group full-width">
+                        <label for="accountPassword">Buat Kata Sandi Akun Siswa <b>*</b></label>
+                        <input type="password" id="accountPassword" name="accountPassword"
+                            placeholder="Minimal 8 karakter" minlength="8" autocomplete="new-password" required>
+                        <small>Kata sandi ini digunakan untuk masuk ke Portal Siswa. Simpan dengan aman.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Nomor HP / WhatsApp <b>*</b></label>
+                        <input type="tel" id="phone" name="phone" placeholder="Contoh: 081234567890" inputmode="numeric"
+                            pattern="[0-9]{10,15}" minlength="10" maxlength="15"
+                            title="Nomor HP harus terdiri dari 10 sampai 15 digit angka." required>
+                        <small>Masukkan 10–15 digit angka tanpa spasi atau tanda baca.</small>
+                    </div>
+
+
+                    <div class="form-group full-width">
+                        <label for="address">Alamat Lengkap <b>*</b></label>
+                        <textarea id="address" name="address" rows="4" placeholder="Masukkan alamat tempat tinggal"
+                            required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-divider"></div>
+
+                <label class="consent">
+                    <input type="checkbox" id="dataConsent" required>
+                    <span>
+                        Saya menyatakan bahwa seluruh data calon peserta didik
+                        yang diisi adalah benar.
+                    </span>
+                </label>
+
+                <div class="form-actions">
+                    <a href="index.html" class="cancel-button">Batal</a>
+                    <button type="submit" id="submitButton" class="submit-button">
+                        Kirim Pendaftaran <span>→</span>
+                    </button>
+                </div>
+
+                <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+            </form>
+
+            <p class="page-note">
+                Portal Penerimaan Peserta Didik Baru · SMP Negeri 5 Depok
+            </p>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/pendaftaran.js"></script>
+</body>
+
+</html>
