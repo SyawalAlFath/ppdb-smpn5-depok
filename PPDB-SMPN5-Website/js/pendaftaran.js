@@ -7,7 +7,7 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLI
 
 // Masih memakai alamat webhook pengujian yang sudah ada pada proyek.
 // Ganti ke URL production n8n saat workflow sudah aktif dan dipublikasikan.
-const WEBHOOK_URL = "https://scarce-flashing-isolated.ngrok-free.dev/webhook/ppdb-pendaftaran";
+const WEBHOOK_URL = "https://bankable-pretended-spore.ngrok-free.dev/webhook/ppdb-pendaftaran";
 
 const registrationForm = document.getElementById("registrationForm");
 const formMessage = document.getElementById("formMessage");
